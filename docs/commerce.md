@@ -49,6 +49,8 @@ codegen.commerce.ts               # commerce-only codegen target (pnpm codegen:c
 - **Reads** (catalogue/product/category/search) → **WooGraphQL**, SSG/ISR-first (ADR 0013-consistent).
   Listing routes are `force-dynamic` (searchParams-driven); `/product/[slug]` is SSG with
   `generateStaticParams` gated on `commerceConfigured()` (→ `[]` + `dynamicParams` when no WP).
+- Update 1 December 2026: `/product/[slug]` pre-rendering now gates on `commerceAvailable()`, which
+  also skips when WordPress has no shop plugin (the CI live build).
 - **Writes** (cart/checkout/order) → **WooCommerce Store API + Cart-Token + Nonce header**, proxied
   via Next route handlers / Server Actions — never browser→WP. ⚙ **Every write needs a `Nonce`
   header** on current Woo (missing→401, stale→403): `cart.ts` primes it from a `GET /cart`, caches
