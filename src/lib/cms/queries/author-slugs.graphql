@@ -1,9 +1,15 @@
 # Authors who have published posts — generateStaticParams for /blog/author/[slug]
-# (workflow/34). hasPublishedPosts keeps empty/non-author users out of the archive set.
+# (workflow/34). Filtered in code on `posts`, not with a users where-arg: WPGraphQL 2.27
+# renamed hasPublishedPosts to hasPublishedContent, and this form works on both sides.
 query AuthorSlugs {
-  users(first: 100, where: { hasPublishedPosts: [POST] }) {
+  users(first: 100) {
     nodes {
       slug
+      posts(first: 1) {
+        nodes {
+          databaseId
+        }
+      }
     }
   }
 }
