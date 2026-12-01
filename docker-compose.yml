@@ -22,7 +22,7 @@ services:
       retries: 10
 
   wordpress:
-    image: wordpress:6
+    image: wordpress:7
     depends_on:
       db:
         condition: service_healthy
