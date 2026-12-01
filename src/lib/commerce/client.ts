@@ -19,6 +19,20 @@ export function commerceConfigured(): boolean {
   return Boolean(endpoint);
 }
 
+// True when the configured endpoint actually has the shop schema. A brochure site (or the CI
+// WordPress) has WPGraphQL but no WooGraphQL, so build-time pre-rendering must skip it. Only a
+// schema "no such field" answer counts as absent; any other failure still surfaces in the read.
+export async function commerceAvailable(): Promise<boolean> {
+  if (!endpoint) return false;
+  const res = await fetch(endpoint, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ query: "{ products(first: 1) { __typename } }" }),
+  });
+  const body = await res.text();
+  return !/Cannot query field \\?"products\\?"/.test(body);
+}
+
 export async function commerceRequest<TResult>(
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   document: TypedDocumentNode<TResult, any>,

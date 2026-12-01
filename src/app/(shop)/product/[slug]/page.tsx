@@ -6,7 +6,7 @@ import { Badge } from "@/ui/badge";
 import { RichText } from "@/ui/rich-text";
 import { Slider, SliderItem } from "@/ui/slider";
 import { getProducts, getProductBySlug } from "@/lib/commerce/products";
-import { commerceConfigured } from "@/lib/commerce/client";
+import { commerceAvailable } from "@/lib/commerce/client";
 import { getUpsellRail } from "@/lib/commerce/related";
 import type { ProductCard as ProductCardData, ProductDetail } from "@/lib/commerce/products";
 import { ProductCard } from "@/app/(shop)/shop/_components/product-card";
@@ -26,9 +26,9 @@ import { siteConfig } from "../../../../../site.config";
 export const dynamicParams = true;
 
 export async function generateStaticParams() {
-  // No live WooCommerce endpoint (e.g. CI build) → skip pre-rendering. dynamicParams=true
-  // means the routes still build and render on demand once an endpoint exists.
-  if (!commerceConfigured()) return [];
+  // No endpoint, or no shop plugin on it → skip pre-rendering. dynamicParams=true means the
+  // routes still build and render on demand once a store exists.
+  if (!(await commerceAvailable())) return [];
   const products = await getProducts({ first: 100 });
   return products.map((p) => ({ slug: p.slug }));
 }
