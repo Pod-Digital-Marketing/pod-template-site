@@ -218,6 +218,7 @@ type User {
   slug: String
   description: String
   uri: String
+  posts(first: Int): UserToPostConnection
   # Auth scaffolding (docs/auth.md). `email` + `capabilities` are core WPGraphQL fields,
   # restricted to the authenticated user / admins — used by the session + capability guards.
   # `id` is the global Relay id the JWT login payload returns.
@@ -243,6 +244,9 @@ type Avatar {
   url: String
 }
 
+type UserToPostConnection {
+  nodes: [Post!]!
+}
 type PostToCategoryConnection {
   nodes: [Category!]!
 }

@@ -95,7 +95,7 @@ const HANDLERS: [unknown, (v: Vars) => unknown][] = [
   [AllTagsDocument, () => ({ tags: { nodes: mockTags } })],
   [TagBySlugDocument, (v) => ({ tag: mockTags.find((t) => t.slug === v.slug) ?? null })],
   [AuthorBySlugDocument, (v) => ({ user: mockAuthors.find((a) => a.slug === v.slug) ?? null })],
-  [AuthorSlugsDocument, () => ({ users: { nodes: mockAuthors.map((a) => ({ slug: a.slug })) } })],
+  [AuthorSlugsDocument, () => ({ users: { nodes: mockAuthors.map((a) => ({ slug: a.slug, posts: { nodes: [{ databaseId: 1 }] } })) } })],
   [CaseStudiesDocument, caseStudiesHandler],
   [CaseStudyBySlugDocument, (v) => ({ caseStudy: mockCaseStudies.find((c) => c.slug === v.slug) ?? null })],
   [CaseStudySlugsDocument, () => ({ caseStudies: { nodes: mockCaseStudies.map((c) => ({ slug: c.slug, date: c.date })) } })],

@@ -17,7 +17,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const postEntries: MetadataRoute.Sitemap = posts.map((post) => ({
     url: `${siteConfig.url}${BLOG_BASE}/${post.slug}`,
-    lastModified: post.modified ?? post.date ?? undefined,
+    // Date only: WPGraphQL `modified` has no timezone, which a sitemap date-time requires.
+    lastModified: (post.modified ?? post.date)?.slice(0, 10),
     changeFrequency: "monthly" as const,
     priority: 0.5,
   }));

@@ -289,5 +289,8 @@ export async function getAuthorBySlug(slug: string): Promise<BlogAuthor | null> 
 /** Slugs of authors with published posts — generateStaticParams for /blog/author/[slug]. */
 export async function getAuthorSlugs(): Promise<string[]> {
   const data = await cmsRequest(AuthorSlugsDocument, {}, [POSTS_TAG]);
-  return (data.users?.nodes ?? []).map((n) => n.slug).filter((s): s is string => Boolean(s));
+  return (data.users?.nodes ?? [])
+    .filter((n) => (n.posts?.nodes.length ?? 0) > 0)
+    .map((n) => n.slug)
+    .filter((s): s is string => Boolean(s));
 }
